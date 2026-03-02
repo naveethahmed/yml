@@ -1,0 +1,25 @@
+---
+- name: install apache
+  hosts: all
+  tasks: 
+- name: copy source file to servers
+  copy:
+  src: /root/ansible/index.html #update path
+  dest: /var/www/html
+  owner: root
+  group: root
+  mode: 0644
+  notify:
+  - restart apache in ubuntu
+  - restart apache in amazon
+  handlers:
+  - name: restart apache in ubuntu
+    when: ansible_os_family == "debian"
+    service:
+    name: apache2
+    state: restarted
+  - name: restart apache in amazon
+    when: ansible_os_family == "amazon"
+    service:
+    name: httpd
+    state: restarted

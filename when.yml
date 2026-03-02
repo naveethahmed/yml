@@ -1,0 +1,15 @@
+---
+- name: upgrade kernel for all os
+  hosts: all
+  tasks:
+  - name: upgrading kernel in ubuntu
+    when: ansible_os_family == "debian"
+    apt:
+      upgrade: dist
+
+  - name: upgrading kernel in amazon
+    when: ansible_os_family == "amazon"
+    dnf:
+      name: kernel
+      state: latest
+      

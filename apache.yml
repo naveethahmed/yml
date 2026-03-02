@@ -1,0 +1,12 @@
+---
+- name: apache install
+  hosts: ubuntu
+  tasks:
+   - name: update apt module
+     apt:
+      upgrade: yes
+      update_cache: yes
+   - name: install apache
+     apt:
+      name: httpd
+      state: present
